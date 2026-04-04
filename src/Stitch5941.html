@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ethereal Ledger | Financial Clarity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004493",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary-container": "#c64f00",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface": "#f7f9ff",
+                        "surface-container-high": "#d9eaff",
+                        "on-background": "#0b1d2d",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-dim": "#cadcf2",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#d2e4fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#0b1d2d",
+                        "surface-tint": "#005bc1",
+                        "tertiary": "#9e3d00",
+                        "inverse-on-surface": "#e9f1ff",
+                        "surface-container-highest": "#d2e4fb",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#0058bc",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "on-secondary-container": "#2d4c83",
+                        "primary-container": "#0070eb",
+                        "on-primary-fixed": "#001a41",
+                        "on-primary-container": "#fefcff",
+                        "outline-variant": "#c1c6d7",
+                        "surface-container-low": "#eef4ff",
+                        "on-secondary-fixed": "#001a41",
+                        "tertiary-fixed": "#ffdbcc",
+                        "secondary": "#405e96",
+                        "on-surface-variant": "#414755",
+                        "surface-container": "#e4efff",
+                        "surface-bright": "#f7f9ff",
+                        "outline": "#717786",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "inverse-surface": "#213243",
+                        "secondary-container": "#a1befd",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#26467d",
+                        "background": "#f7f9ff",
+                        "inverse-primary": "#adc6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-[0_10px_40px_rgba(26,43,60,0.05)]">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-4">
+<div class="text-2xl font-bold tracking-tighter text-on-surface font-headline">The Ethereal Ledger</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-body text-sm tracking-tight" href="#">Product</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body text-sm tracking-tight" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body text-sm tracking-tight" href="#">Pricing</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="px-6 py-2 text-sm font-semibold text-on-surface hover:bg-surface-container transition-all rounded-full">Log in</button>
+<button class="px-6 py-2 text-sm font-semibold bg-primary text-on-primary rounded-full hover:scale-95 duration-200 ease-in-out">Get Started</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-40 pb-32 overflow-hidden">
+<div class="absolute inset-0 -z-10 bg-gradient-to-br from-surface to-surface-container-low opacity-50"></div>
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<h1 class="text-6xl md:text-7xl font-bold font-headline leading-tight tracking-tight text-on-surface">
+                        Understand your <br/>money clearly
+                    </h1>
+<p class="text-xl text-on-surface-variant max-w-lg leading-relaxed">
+                        Track spending and income with atmospheric clarity. Experience a financial curator built for the modern era.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="h-[56px] px-10 bg-primary text-on-primary rounded-full font-semibold shadow-lg hover:scale-95 transition-transform">
+                            Open Dashboard
+                        </button>
+<button class="h-[56px] px-10 border border-outline-variant/30 text-on-surface rounded-full font-semibold hover:bg-surface-container-lowest transition-colors">
+                            Learn More
+                        </button>
+</div>
+</div>
+<!-- Floating Glass Cards Logic -->
+<div class="relative h-[500px]">
+<!-- Card 1: Balance -->
+<div class="absolute top-0 right-10 glass-card p-8 rounded-xl shadow-xl w-72 z-20 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">account_balance_wallet</span>
+<span class="text-label-md font-semibold text-on-surface-variant">Balance</span>
+</div>
+<div class="text-3xl font-bold font-headline">$42,950.00</div>
+<div class="text-sm text-on-surface-variant mt-2 font-medium">Updated 2m ago</div>
+</div>
+<!-- Card 2: Salary -->
+<div class="absolute bottom-10 left-0 glass-card p-8 rounded-xl shadow-xl w-64 z-30 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-semibold tracking-wider uppercase text-on-surface-variant">Salary Received</span>
+</div>
+<div class="flex items-end justify-between">
+<div class="text-2xl font-bold font-headline">$8,400</div>
+<div class="text-green-600 font-bold text-sm mb-1">+12.5%</div>
+</div>
+</div>
+<!-- Card 3: Analytics Graph -->
+<div class="absolute top-1/4 -right-4 bg-surface-container-lowest p-8 rounded-xl shadow-2xl w-80 z-10 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-semibold text-on-surface">Portfolio Analytics</h4>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">more_horiz</span>
+</div>
+<div class="h-32 flex items-end gap-2 mb-4">
+<div class="flex-1 bg-surface-container-high rounded-t-full h-1/2"></div>
+<div class="flex-1 bg-primary rounded-t-full h-3/4"></div>
+<div class="flex-1 bg-surface-container-high rounded-t-full h-2/3"></div>
+<div class="flex-1 bg-primary rounded-t-full h-full"></div>
+<div class="flex-1 bg-surface-container-high rounded-t-full h-3/5"></div>
+</div>
+<p class="text-xs text-center text-on-surface-variant font-medium">Projected growth +18% this quarter</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-20 space-y-4">
+<h2 class="text-4xl font-bold font-headline text-on-surface">Financial engineering, refined</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Complex tools hidden behind an interface that breathes.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-lg transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">bolt</span>
+<h3 class="text-xl font-bold font-headline mb-4 text-on-surface">Instant Velocity</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Process global transactions with zero friction. Moving capital at the speed of thought.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-lg transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">shield</span>
+<h3 class="text-xl font-bold font-headline mb-4 text-on-surface">Kinetic Security</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Always moving, always protecting. Our adaptive encryption layers evolve with every interaction.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-lg transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">air</span>
+<h3 class="text-xl font-bold font-headline mb-4 text-on-surface">Atmospheric Clarity</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Clear away the noise. High-fidelity data visualization designed for the human eye.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Preview Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-8 flex flex-col lg:flex-row items-center gap-20">
+<div class="w-full lg:w-1/2 relative">
+<div class="rounded-xl overflow-hidden shadow-2xl border border-white/20">
+<img alt="Digital Dashboard" class="w-full h-auto object-cover" data-alt="clean minimal digital dashboard interface with financial charts and glassmorphic elements in soft blue and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA72q5gEhK_wr2fSZVm-q_9uQ7O8vt7rWnPzKDIyH5MFKE6cmSomo0-CyxDUo9QWNaXIYw6EejmttTVa9DfnpRG0YSIFEqaX_tjz-qsMeej1HLRkquknI13FRqDQBP_u7dRlSgWSNSWE2W9u-VBCX2hekb3Rx0nOLxUE0j5gatGKapv9Cb7oK4sX7Su9tomoKlt8FvQkY4W-FCZQGlwO2LLOf_vUv-gJYswDGC6KKf67idNbSXRp5g5IL5K3l6QYWSIMU_MDrKzb3s"/>
+</div>
+<!-- Stats Floating Card -->
+<div class="absolute -bottom-10 -right-10 glass-card p-8 rounded-lg shadow-2xl hidden md:block w-64">
+<div class="text-sm font-semibold text-on-surface-variant mb-2">Monthly ROI</div>
+<div class="text-3xl font-bold text-primary font-headline">+24.8%</div>
+<div class="mt-4 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2 space-y-8">
+<h2 class="text-4xl font-bold font-headline leading-tight text-on-surface">Master your portfolio <br/>with precision insights</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                        We transform raw transaction data into a curated visual story. No more hunting through spreadsheets—just pure insight.
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-full text-sm" data-weight="fill">check</span>
+<span class="font-medium">Real-time spending classification</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-full text-sm" data-weight="fill">check</span>
+<span class="font-medium">Multi-currency liquidity tracking</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-full text-sm" data-weight="fill">check</span>
+<span class="font-medium">Predictive cashflow modeling</span>
+</li>
+</ul>
+<button class="h-[56px] px-10 bg-primary text-on-primary rounded-full font-semibold hover:scale-95 transition-transform flex items-center gap-2">
+                        Explore Insights
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-32 px-8">
+<div class="max-w-5xl mx-auto bg-on-background text-on-primary-container rounded-xl p-16 md:p-24 text-center relative overflow-hidden">
+<!-- Abstract subtle shape -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -mr-32 -mt-32"></div>
+<h2 class="text-4xl md:text-5xl font-bold font-headline mb-8 text-surface-bright relative z-10">
+                    Smarter financial decisions <br class="hidden md:block"/>start here
+                </h2>
+<p class="text-surface-variant/70 text-lg mb-12 max-w-xl mx-auto relative z-10">
+                    Join the waitlist for the most sophisticated financial dashboard ever created.
+                </p>
+<div class="flex flex-wrap justify-center gap-6 relative z-10">
+<button class="h-[56px] px-12 bg-surface-container-lowest text-on-background rounded-full font-bold hover:scale-105 transition-transform">
+                        Get Started
+                    </button>
+<button class="h-[56px] px-12 border border-surface-variant/30 text-surface-bright rounded-full font-bold hover:bg-white/5 transition-colors">
+                        Contact Sales
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full py-16 px-8 border-t border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="space-y-6">
+<div class="text-xl font-bold text-on-surface font-headline">The Ethereal Ledger</div>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-xs">
+                    Curating financial peace of mind through design and data engineering.
+                </p>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface text-sm tracking-wider uppercase">Platform</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Dashboard</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Mobile App</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">API Access</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface text-sm tracking-wider uppercase">Company</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Security</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface text-sm tracking-wider uppercase">Support</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Help Center</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Contact</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Privacy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-outline-variant/5 text-center text-on-surface-variant text-sm">
+            © 2024 The Ethereal Ledger. All rights reserved.
+        </div>
+</footer>
+</body></html>

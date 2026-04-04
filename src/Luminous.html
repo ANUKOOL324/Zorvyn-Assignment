@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luminous | Modern Fintech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f5ff",
+                    "on-secondary-fixed-variant": "#3047ac",
+                    "on-primary-container": "#002051",
+                    "inverse-on-surface": "#939bc6",
+                    "on-secondary-fixed": "#06278f",
+                    "on-primary-fixed-variant": "#002963",
+                    "on-surface-variant": "#525981",
+                    "primary-container": "#709fff",
+                    "on-primary": "#f0f2ff",
+                    "on-background": "#242c51",
+                    "inverse-primary": "#518dff",
+                    "surface-dim": "#cbd2ff",
+                    "inverse-surface": "#030a2f",
+                    "surface": "#f7f5ff",
+                    "on-error-container": "#570008",
+                    "secondary-fixed": "#c8cfff",
+                    "on-tertiary-container": "#65186f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#d6dbff",
+                    "secondary-container": "#c8cfff",
+                    "on-surface": "#242c51",
+                    "primary-fixed": "#709fff",
+                    "secondary-fixed-dim": "#b5c0ff",
+                    "outline-variant": "#a3abd7",
+                    "secondary": "#3c53b7",
+                    "primary-dim": "#004ba9",
+                    "surface-container-high": "#dde1ff",
+                    "primary": "#0057c0",
+                    "tertiary": "#893b91",
+                    "outline": "#6d749e",
+                    "on-error": "#ffefee",
+                    "tertiary-fixed-dim": "#ec93f0",
+                    "surface-container-highest": "#d6dbff",
+                    "secondary-dim": "#2f46ab",
+                    "error": "#b31b25",
+                    "background": "#f7f5ff",
+                    "on-tertiary": "#ffeefa",
+                    "on-tertiary-fixed": "#4a0054",
+                    "surface-container": "#e5e6ff",
+                    "surface-tint": "#0057c0",
+                    "error-container": "#fb5151",
+                    "primary-fixed-dim": "#5690ff",
+                    "tertiary-fixed": "#fba1ff",
+                    "tertiary-container": "#fba1ff",
+                    "tertiary-dim": "#7c2e84",
+                    "error-dim": "#9f0519",
+                    "on-primary-fixed": "#000000",
+                    "on-secondary-container": "#253da2",
+                    "surface-container-low": "#f0efff",
+                    "on-secondary": "#f2f1ff",
+                    "on-tertiary-fixed-variant": "#702379"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0057c0 0%, #709fff 100%);
+        }
+        .no-line { border: none !important; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(36,44,81,0.04)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto w-full">
+<div class="text-2xl font-bold tracking-tighter text-blue-700 dark:text-blue-500 font-headline">Luminous</div>
+<div class="hidden md:flex items-center space-x-8 font-manrope text-sm font-medium tracking-tight">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-600" href="#">Personal</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors duration-300" href="#">Business</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors duration-300" href="#">Company</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="font-manrope text-sm font-medium tracking-tight text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors duration-300">Log in</button>
+<button class="bg-primary hover:bg-primary-dim text-on-primary px-6 py-2.5 rounded-full font-manrope text-sm font-bold transition-all active:scale-95">Sign up</button>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden hero-gradient px-8 py-20">
+<!-- Background Decorative Elements -->
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-white rounded-full blur-[120px]"></div>
+</div>
+<div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center relative z-10">
+<div class="space-y-8">
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white leading-[1.1]">
+                        CHANGE THE WAY <br/>YOU MONEY
+                    </h1>
+<p class="text-xl text-on-primary/80 max-w-lg font-medium leading-relaxed">
+                        Experience the clarity of high-velocity fintech. Manage assets, velocity spending, and atmospheric savings with the world's most advanced digital wallet.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-surface-container-lowest text-primary px-8 py-4 rounded-lg font-bold text-lg shadow-xl hover:bg-on-primary transition-all active:scale-95">
+                            Get the app
+                        </button>
+<button class="bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all border border-white/10">
+                            Learn More
+                        </button>
+</div>
+</div>
+<!-- Floating Glassmorphic Cards -->
+<div class="relative h-[400px] md:h-[500px]">
+<!-- Main Balance Card -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 glass-card p-8 rounded-lg shadow-2xl z-20 border border-white/20">
+<div class="flex justify-between items-start mb-10">
+<span class="text-sm font-bold text-primary tracking-widest uppercase">Current Balance</span>
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="text-4xl font-extrabold text-on-surface mb-2 tracking-tighter">+£3,126.00</div>
+<div class="flex items-center text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="trending_up">trending_up</span>
+                            12.5% this month
+                        </div>
+</div>
+<!-- Salary Notification Card -->
+<div class="absolute top-10 right-0 md:right-4 w-64 glass-card p-6 rounded-lg shadow-xl z-30 border border-white/30 transform rotate-3">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Salary Received</div>
+<div class="text-lg font-extrabold text-on-surface">+£2,550.00</div>
+</div>
+</div>
+</div>
+<!-- Market Pulse Card -->
+<div class="absolute bottom-10 left-0 w-64 glass-card p-6 rounded-lg shadow-xl z-10 border border-white/10 transform -rotate-6">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold text-on-surface-variant uppercase">Portfolio</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="monitoring">monitoring</span>
+</div>
+<div class="space-y-3">
+<div class="h-2 w-full bg-primary-container/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<div class="h-2 w-full bg-primary-container/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Grid Section -->
+<section class="py-24 px-8 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-sm font-extrabold text-primary tracking-[0.2em] uppercase">Built for Momentum</h2>
+<p class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight">The Atmos Engine</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Instant Velocity -->
+<div class="glass-card p-10 rounded-lg border border-outline-variant/15 hover:shadow-lg transition-all group">
+<div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="speed">speed</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-on-surface">Instant Velocity</h3>
+<p class="text-on-surface-variant leading-relaxed">Transactions that move at the speed of light. Real-time settlement for the modern world.</p>
+</div>
+<!-- Kinetic Security -->
+<div class="glass-card p-10 rounded-lg border border-outline-variant/15 hover:shadow-lg transition-all group">
+<div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="shield_with_heart" data-weight="fill">shield_with_heart</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-on-surface">Kinetic Security</h3>
+<p class="text-on-surface-variant leading-relaxed">Active protection that learns from your behavior. Your wealth, guarded by artificial intelligence.</p>
+</div>
+<!-- Atmospheric Clarity -->
+<div class="glass-card p-10 rounded-lg border border-outline-variant/15 hover:shadow-lg transition-all group">
+<div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_done">cloud_done</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-on-surface">Atmospheric Clarity</h3>
+<p class="text-on-surface-variant leading-relaxed">Beautifully visualized spending insights that breathe life into your financial planning.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Insights Preview Section -->
+<section class="py-24 px-8 bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="rounded-lg overflow-hidden shadow-2xl border border-white/40">
+<img alt="Fintech Analytics Dashboard" class="w-full h-auto" data-alt="Modern sleek fintech dashboard showing colorful graphs, spending analytics and user profile on a clean white glassmorphic interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKhrdAvSztEbINrK6nrZmWvvVXOUcMJYTCvsnr_aCosi2JGYlM3r_3XfG-62oRngLVBVGHWf2oUliejS3MNd1ydiNFiGDJ6KWLodyLbth2CHkSpBcevIXIvrWRnRArvkLKQwhWLwLdnCArwUUw_K-rmR48A-slmcEAIxpWykrpZBTWs1k5m6i2o6gs5Fk_-efPwcN9Bu-U7gmg9_vnK5_FOOakN9LTdF8NjKPUCYXoKPuyzwZFXa1_1k-jRW5X1mA3_WzCa7Sw0CM"/>
+</div>
+<!-- Floating Insight Badge -->
+<div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-lg shadow-xl max-w-xs border border-white/50">
+<div class="text-sm font-bold text-primary mb-1">Weekly Insight</div>
+<p class="text-xs text-on-surface-variant">Your dining spend is 12% lower than last week. Great job!</p>
+</div>
+</div>
+<div class="space-y-8">
+<h2 class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tighter leading-tight">
+                        A DEEPER PERSPECTIVE <br/>ON SPENDING
+                    </h2>
+<p class="text-xl text-on-surface-variant leading-relaxed font-medium">
+                        Stop guessing where your money goes. Our high-fidelity analytics engine categorizes every penny instantly, giving you a crystal-clear view of your financial health.
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-bold text-on-surface">Automated Spending Categories</span>
+</li>
+<li class="flex items-center gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-bold text-on-surface">Predictive Balance Forecasting</span>
+</li>
+<li class="flex items-center gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="check">check</span>
+</div>
+<span class="font-bold text-on-surface">Subscription Management</span>
+</li>
+</ul>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-lg font-bold text-lg hover:bg-primary-dim transition-all active:scale-95 shadow-lg shadow-primary/20">
+                        Explore Insights
+                    </button>
+</div>
+</div>
+</section>
+<!-- App CTA Bento Section -->
+<section class="py-24 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="bg-on-background rounded-lg p-12 md:p-20 relative overflow-hidden flex flex-col items-center text-center">
+<div class="absolute top-0 left-0 w-full h-full opacity-10">
+<div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-primary rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-tertiary rounded-full blur-[100px]"></div>
+</div>
+<div class="relative z-10 max-w-2xl space-y-8">
+<h2 class="text-4xl md:text-6xl font-extrabold text-white tracking-tighter">Ready for the Atmos?</h2>
+<p class="text-white/70 text-lg font-medium">Join 2M+ users who have upgraded their financial lifestyle. Available now on iOS and Android.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="flex items-center gap-3 bg-white text-on-background px-8 py-4 rounded-lg font-bold hover:bg-surface-dim transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="apple">ios</span>
+                                App Store
+                            </a>
+<a class="flex items-center gap-3 bg-white/10 text-white border border-white/20 px-8 py-4 rounded-lg font-bold hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                                Google Play
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-8 max-w-7xl mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="text-lg font-bold text-blue-700 dark:text-blue-500 mb-6 font-headline">Luminous</div>
+<p class="text-xs font-manrope text-slate-500 dark:text-slate-400 max-w-xs">
+                    Building the future of financial interaction through weightless design and high-velocity technology.
+                </p>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="text-xs font-bold text-on-surface uppercase tracking-widest">Product</h4>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Personal</a>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Business</a>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Atmos Card</a>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="text-xs font-bold text-on-surface uppercase tracking-widest">Company</h4>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">About</a>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Careers</a>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Security</a>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="text-xs font-bold text-on-surface uppercase tracking-widest">Legal</h4>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Privacy</a>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Terms</a>
+<a class="text-xs font-manrope text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Contact</a>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 text-center">
+<p class="font-manrope text-xs text-slate-500 dark:text-slate-400">© 2024 Luminous Fintech. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

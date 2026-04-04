@@ -1,11 +1,22 @@
-export const CATEGORIES = {
+export type TransactionType = 'income' | 'expense';
+
+export interface Transaction {
+  id: number;
+  date: string;
+  description: string;
+  category: string;
+  type: TransactionType;
+  amount: number;
+}
+
+export const CATEGORIES: Record<TransactionType, string[]> = {
   income: ['Salary', 'Freelance', 'Investment', 'Other Income'],
   expense: ['Food & Dining', 'Transport', 'Entertainment', 'Utilities', 'Healthcare', 'Shopping', 'Travel', 'Education', 'Rent'],
 };
 
-export const ALL_CATEGORIES = [...CATEGORIES.income, ...CATEGORIES.expense];
+export const ALL_CATEGORIES: string[] = [...CATEGORIES.income, ...CATEGORIES.expense];
 
-export const CATEGORY_ICONS = {
+export const CATEGORY_ICONS: Record<string, string> = {
   'Food & Dining': '🍔',
   Transport: '🚗',
   Entertainment: '🎬',
@@ -21,7 +32,7 @@ export const CATEGORY_ICONS = {
   'Other Income': '💰',
 };
 
-export const CATEGORY_COLORS = {
+export const CATEGORY_COLORS: Record<string, string> = {
   'Food & Dining': '#f97316',
   Transport: '#3b82f6',
   Entertainment: '#a855f7',
@@ -39,7 +50,7 @@ export const CATEGORY_COLORS = {
 
 export const generateId = () => Date.now();
 
-export const INITIAL_TRANSACTIONS = [
+export const INITIAL_TRANSACTIONS: Transaction[] = [
   // March 2026
   { id: 1,  date: '2026-03-31', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 2,  date: '2026-03-30', description: 'Grocery Store',            category: 'Food & Dining', type: 'expense', amount: 145.50 },
