@@ -1,0 +1,7 @@
+# Force GitHub to recognize the project as TypeScript
+*.ts linguist-language=TypeScript
+*.tsx linguist-language=TypeScript
+
+# Treat generated files as non-code
+package-lock.json linguist-generated=true
+public/* linguist-generated=true
