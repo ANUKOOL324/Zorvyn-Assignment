@@ -51,7 +51,6 @@ export const CATEGORY_COLORS: Record<string, string> = {
 export const generateId = () => Date.now();
 
 export const INITIAL_TRANSACTIONS: Transaction[] = [
-  // March 2026
   { id: 1,  date: '2026-03-31', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 2,  date: '2026-03-30', description: 'Grocery Store',            category: 'Food & Dining', type: 'expense', amount: 145.50 },
   { id: 3,  date: '2026-03-28', description: 'Netflix Subscription',     category: 'Entertainment', type: 'expense', amount: 15.99 },
@@ -67,7 +66,6 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   { id: 13, date: '2026-03-08', description: 'Spotify Premium',          category: 'Entertainment', type: 'expense', amount: 9.99 },
   { id: 14, date: '2026-03-05', description: 'Bus Pass',                 category: 'Transport',     type: 'expense', amount: 45 },
   { id: 15, date: '2026-03-03', description: 'Online Course – React',    category: 'Education',     type: 'expense', amount: 49.99 },
-  // February 2026
   { id: 16, date: '2026-02-28', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 17, date: '2026-02-25', description: 'Weekend Trip – Flights',   category: 'Travel',        type: 'expense', amount: 380 },
   { id: 18, date: '2026-02-24', description: 'Grocery Store',            category: 'Food & Dining', type: 'expense', amount: 132.80 },
@@ -81,7 +79,6 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   { id: 26, date: '2026-02-08', description: 'Movie Tickets',            category: 'Entertainment', type: 'expense', amount: 32 },
   { id: 27, date: '2026-02-05', description: 'Uber Eats',                category: 'Food & Dining', type: 'expense', amount: 42.30 },
   { id: 28, date: '2026-02-03', description: 'Stock Investment Return',  category: 'Investment',    type: 'income',  amount: 150 },
-  // January 2026
   { id: 29, date: '2026-01-31', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 30, date: '2026-01-28', description: 'New Year Shopping',        category: 'Shopping',      type: 'expense', amount: 456.20 },
   { id: 31, date: '2026-01-25', description: 'Grocery Store',            category: 'Food & Dining', type: 'expense', amount: 158.40 },
@@ -93,7 +90,6 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   { id: 37, date: '2026-01-10', description: 'Bus Pass',                 category: 'Transport',     type: 'expense', amount: 45 },
   { id: 38, date: '2026-01-08', description: 'Restaurant Lunch',         category: 'Food & Dining', type: 'expense', amount: 35.60 },
   { id: 39, date: '2026-01-05', description: 'Stock Dividend',           category: 'Investment',    type: 'income',  amount: 280 },
-  // December 2025
   { id: 40, date: '2025-12-31', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 41, date: '2025-12-28', description: 'Christmas Shopping',       category: 'Shopping',      type: 'expense', amount: 678.90 },
   { id: 42, date: '2025-12-25', description: 'Holiday Dinner',           category: 'Food & Dining', type: 'expense', amount: 210 },
@@ -105,7 +101,6 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   { id: 48, date: '2025-12-10', description: 'Grocery Store',            category: 'Food & Dining', type: 'expense', amount: 175.50 },
   { id: 49, date: '2025-12-08', description: 'Uber Ride',                category: 'Transport',     type: 'expense', amount: 19.80 },
   { id: 50, date: '2025-12-05', description: 'Freelance – UI/UX Design', category: 'Freelance',     type: 'income',  amount: 900 },
-  // November 2025
   { id: 51, date: '2025-11-30', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 52, date: '2025-11-28', description: 'Black Friday Shopping',    category: 'Shopping',      type: 'expense', amount: 543.20 },
   { id: 53, date: '2025-11-25', description: 'Thanksgiving Dinner',      category: 'Food & Dining', type: 'expense', amount: 185 },
@@ -117,7 +112,6 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   { id: 59, date: '2025-11-10', description: 'Concert Tickets',          category: 'Entertainment', type: 'expense', amount: 95 },
   { id: 60, date: '2025-11-08', description: 'Freelance – Content',      category: 'Freelance',     type: 'income',  amount: 450 },
   { id: 61, date: '2025-11-05', description: 'Taxi',                     category: 'Transport',     type: 'expense', amount: 28.50 },
-  // October 2025
   { id: 62, date: '2025-10-31', description: 'Monthly Salary',           category: 'Salary',        type: 'income',  amount: 8500 },
   { id: 63, date: '2025-10-28', description: 'Halloween Party Supplies', category: 'Shopping',      type: 'expense', amount: 89.90 },
   { id: 64, date: '2025-10-25', description: 'Grocery Store',            category: 'Food & Dining', type: 'expense', amount: 142.30 },

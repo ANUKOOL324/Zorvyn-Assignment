@@ -17,20 +17,25 @@ export default function SummaryCards({ transactions, label }: { transactions: Tr
       {cards.map((card, i) => {
         const Icon = card.icon;
         return (
-          <div key={i} className="relative bg-root-card border border-root-border shadow-sm rounded-2xl p-5 flex flex-col gap-4 transition-all duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-xl group">
+          <div
+            key={i}
+            className="surface-card motion-rise relative flex flex-col gap-4 rounded-2xl border border-root-border bg-root-card p-5 shadow-sm transition-all duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-xl group"
+            style={{ animationDelay: `${i * 70}ms` }}
+          >
             <div className={`absolute top-0 left-0 right-0 h-1 ${card.edge} opacity-80 rounded-t-2xl`}></div>
-            
+
             <div className="flex items-center justify-between mt-1 pt-1">
               <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-500">{card.label}</span>
               <div className={`flex items-center justify-center w-8 h-8 rounded-lg ${card.bg} ${card.color} shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)]`}>
                 <Icon size={18} />
               </div>
             </div>
-            
+
             <div>
               <div className={`text-2xl font-extrabold tracking-tighter mb-0.5 break-all ${card.color === 'text-brand' || card.color === 'text-finance-warning' ? 'text-content' : card.color}`}>
                 {card.value}
               </div>
+              {label && <p className="text-xs font-semibold text-zinc-500">{label}</p>}
             </div>
           </div>
         );

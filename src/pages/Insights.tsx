@@ -7,7 +7,7 @@ import { CATEGORY_ICONS } from '../data/mockData';
 import DateModeSelector from '../components/DateModeSelector';
 
 const InsightCard = ({ title, icon, iconBg, iconColor, value, subtext, valueColor = "text-content" }: any) => (
-  <div className="bg-root-card border border-root-border rounded-2xl p-5 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+  <div className="surface-card motion-rise bg-root-card border border-root-border rounded-2xl p-5 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
     <div className="flex items-center justify-between">
       <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-500">{title}</span>
       <div className={`flex items-center justify-center w-8 h-8 rounded-lg ${iconBg} ${iconColor} shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)]`}>
@@ -52,14 +52,14 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 const CustomBarBackground = (props: any) => {
   const { x, y, width, height, index } = props;
   const isTop = index === 0;
-  const fill = isTop ? 'rgba(99, 102, 241, 0.15)' : 'rgba(113, 113, 122, 0.15)'; 
+  const fill = isTop ? 'rgba(99, 102, 241, 0.15)' : 'rgba(113, 113, 122, 0.15)';
   const d = `M${x},${y} h${width - 4} a4,4 0 0 1 4,4 v${Math.max(0, height - 8)} a4,4 0 0 1 -4,4 h-${Math.max(0, width - 4)} Z`;
   return <path d={d} fill={fill} />;
 };
 
 export default function Insights() {
   const { state } = useApp();
-  
+
   const [timeRange, setTimeRange] = useState<TimeRange>('1M');
   const [customMode, setCustomMode] = useState<CustomMode>('date-range');
   const [customStart, setCustomStart] = useState<string>('');
@@ -73,31 +73,31 @@ export default function Insights() {
       const sorted = [...state.transactions].sort((a,b) => a.date.localeCompare(b.date));
       earliest = sorted[0].date;
     }
-    
+
     const { startDate, endDate } = resolveDateRange(timeRange, customStart, customEnd, earliest);
     const startStr = startDate.toISOString().split('T')[0];
     const endStr = endDate.toISOString().split('T')[0];
     const filtered = state.transactions.filter(t => t.date >= startStr && t.date <= endStr);
-    
+
     const label = getActiveRangeLabel(timeRange, customMode, customStart, customEnd);
-    
+
     const income = filtered.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
     const expense = filtered.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
-    
+
     const diffDays = Math.max(1, Math.round((endDate.getTime() - startDate.getTime()) / (1000 * 3600 * 24)));
     const avgDailySpend = expense / diffDays;
     const savingsRate = income > 0 ? ((income - expense) / income) * 100 : expense > 0 ? -100 : 0;
-    
+
     const priorEndDate = new Date(startDate);
     priorEndDate.setDate(priorEndDate.getDate() - 1);
     const priorStartDate = new Date(priorEndDate);
     priorStartDate.setDate(priorStartDate.getDate() - diffDays + 1);
-    
+
     const priorStartStr = priorStartDate.toISOString().split('T')[0];
     const priorEndStr = priorEndDate.toISOString().split('T')[0];
     const priorFiltered = state.transactions.filter(t => t.date >= priorStartStr && t.date <= priorEndStr);
     const priorExpense = priorFiltered.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
-    
+
     let popChange = 0;
     if (priorExpense > 0) popChange = ((expense - priorExpense) / priorExpense) * 100;
     else if (expense > 0) popChange = 100;
@@ -122,7 +122,7 @@ export default function Insights() {
     } else {
        observations.push(<span key="2">Your spending remained roughly <strong>stable</strong> compared to the previous period.</span>);
     }
-    
+
     if (income > 0) {
       if (savingsRate >= 20) {
          observations.push(<span key="3">You maintained a very healthy savings rate of <strong>{savingsRate.toFixed(1)}%</strong>.</span>);
@@ -137,12 +137,12 @@ export default function Insights() {
 
     const grouped: any = {};
     filtered.forEach(t => {
-      const prefix = diffDays > 60 ? t.date.substring(0, 7) : t.date; 
+      const prefix = diffDays > 60 ? t.date.substring(0, 7) : t.date;
       if (!grouped[prefix]) grouped[prefix] = { income: 0, expense: 0, raw: prefix };
       if (t.type === 'income') grouped[prefix].income += t.amount;
       else grouped[prefix].expense += t.amount;
     });
-    
+
     const chartData = Object.values(grouped).sort((a: any, b: any) => a.raw.localeCompare(b.raw)).map((d: any) => {
        const [y, m, dNum] = d.raw.split('-');
        let name = d.raw;
@@ -184,33 +184,57 @@ export default function Insights() {
   }, [timeRange, customMode, customStart, customEnd, state.transactions]);
 
   return (
-    <div className="animate-in slide-in-from-bottom-4 duration-500 fade-in py-2 flex flex-col gap-6">
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-root-card p-4 rounded-2xl border border-root-border shadow-sm">
-         <div className="flex items-center gap-3 bg-emerald-500/10 px-4 py-2 rounded-xl border border-emerald-500/20">
-           <Calendar className="w-5 h-5 text-emerald-500" />
-           <h2 className="text-sm font-bold text-emerald-500 tracking-wide">{metrics.activeRangeLabel}</h2>
+    <div className="modern-page animate-in slide-in-from-bottom-4 duration-500 fade-in py-1 sm:py-2 flex flex-col gap-5 sm:gap-6">
+      <section className="hero-panel motion-rise overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 sm:p-6 shadow-sm">
+        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-indigo-500">
+              Smart insights
+            </div>
+            <h2 className="text-2xl font-black tracking-tight text-content sm:text-3xl">Spot the pattern faster.</h2>
+            <p className="mt-2 max-w-xl text-sm font-medium leading-6 text-zinc-500">
+              {metrics.chartInsightStr}
+            </p>
+          </div>
+          <div className="grid w-full grid-cols-2 gap-3 sm:w-auto sm:min-w-[320px]">
+            <div className="metric-pill">
+              <span>Income</span>
+              <strong className="text-emerald-500">{formatCurrency(metrics.income)}</strong>
+            </div>
+            <div className="metric-pill">
+              <span>Expense</span>
+              <strong className="text-finance-expense">{formatCurrency(metrics.expense)}</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="surface-card motion-rise flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-root-card p-4 rounded-2xl border border-root-border shadow-sm">
+         <div className="flex items-center gap-3 bg-indigo-500/10 px-4 py-2 rounded-xl border border-indigo-500/20">
+           <Calendar className="w-5 h-5 text-indigo-500" />
+           <h2 className="text-sm font-bold text-indigo-500 tracking-wide">{metrics.activeRangeLabel}</h2>
          </div>
          <div className="flex flex-wrap items-center gap-3">
             {timeRange === 'CUSTOM' && (
                <div className="flex flex-wrap items-center gap-2 animate-in fade-in slide-in-from-right-4 duration-300">
-                  <DateModeSelector 
-                    mode={customMode} 
-                    onModeChange={setCustomMode} 
-                    startDate={customStart} 
-                    onStartDateChange={setCustomStart} 
-                    endDate={customEnd} 
-                    onEndDateChange={setCustomEnd} 
+                  <DateModeSelector
+                    mode={customMode}
+                    onModeChange={setCustomMode}
+                    startDate={customStart}
+                    onStartDateChange={setCustomStart}
+                    endDate={customEnd}
+                    onEndDateChange={setCustomEnd}
                   />
                </div>
             )}
-            <div className="flex bg-root-input border border-root-border p-1 rounded-xl shrink-0">
+            <div className="scroll-tabs flex max-w-full overflow-x-auto bg-root-input border border-root-border p-1 rounded-xl shrink-0">
                {ranges.map(r => (
                  <button
                    key={r}
                    onClick={() => setTimeRange(r)}
                    className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ${
-                     timeRange === r 
-                       ? 'bg-root-surface text-emerald-500 shadow-md ring-1 ring-emerald-500/20 scale-100' 
+                     timeRange === r
+                       ? 'bg-root-surface text-indigo-500 shadow-md ring-1 ring-indigo-500/20 scale-100'
                        : 'text-zinc-500 hover:text-content hover:bg-root-card/70 active:scale-95'
                    }`}
                  >
@@ -222,8 +246,8 @@ export default function Insights() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-         <InsightCard 
-           title="Highest Spend" 
+         <InsightCard
+           title="Highest Spend"
            icon={<AlertTriangle size={18} />}
            iconBg="bg-rose-500/10"
            iconColor="text-rose-500"
@@ -231,8 +255,8 @@ export default function Insights() {
            subtext={metrics.highestCategory ? `${formatCurrency(metrics.highestCategory[1])} total` : 'No data'}
            valueColor="text-content"
          />
-         <InsightCard 
-           title="Avg Daily Spend" 
+         <InsightCard
+           title="Avg Daily Spend"
            icon={<Target size={18} />}
            iconBg="bg-orange-500/10"
            iconColor="text-orange-500"
@@ -240,8 +264,8 @@ export default function Insights() {
            subtext="General expense velocity"
            valueColor="text-orange-500"
          />
-         <InsightCard 
-           title="Period Exp Change" 
+         <InsightCard
+           title="Period Exp Change"
            icon={metrics.popChange === 0 ? <Minus size={18} /> : metrics.popChange > 0 ? <ArrowUpRight size={18} /> : <ArrowDownRight size={18} />}
            iconBg={metrics.popChange === 0 ? 'bg-zinc-500/10' : metrics.popChange > 0 ? 'bg-rose-500/10' : 'bg-emerald-500/10'}
            iconColor={metrics.popChange === 0 ? 'text-zinc-500' : metrics.popChange > 0 ? 'text-rose-500' : 'text-emerald-500'}
@@ -249,8 +273,8 @@ export default function Insights() {
            subtext="vs previous equivalent period"
            valueColor={metrics.popChange === 0 ? 'text-zinc-500' : metrics.popChange > 0 ? 'text-rose-500' : 'text-emerald-500'}
          />
-         <InsightCard 
-           title="Savings Rate" 
+         <InsightCard
+           title="Savings Rate"
            icon={<Wallet size={18} />}
            iconBg="bg-emerald-500/10"
            iconColor="text-emerald-500"
@@ -260,7 +284,7 @@ export default function Insights() {
          />
       </div>
 
-      <div className="bg-indigo-500/10 border border-indigo-500/20 p-5 rounded-2xl flex flex-col gap-3 relative overflow-hidden">
+      <div className="surface-card motion-rise bg-indigo-500/10 border border-indigo-500/20 p-5 rounded-2xl flex flex-col gap-3 relative overflow-hidden">
          <div className="absolute -right-6 top-1/2 -translate-y-1/2 text-indigo-500/5 scale-[2.5] pointer-events-none">
            <Target size={180} />
          </div>
@@ -278,7 +302,7 @@ export default function Insights() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 mb-6">
-          <div className="bg-root-card border border-root-border rounded-2xl p-6 shadow-sm flex flex-col">
+          <div className="surface-card motion-rise bg-root-card border border-root-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
             <div className="flex flex-col mb-6">
                  <h3 className="text-lg font-semibold text-content tracking-tight mb-1">Income vs Expenses</h3>
                  <span className="text-sm font-semibold text-zinc-500">{metrics.chartInsightStr}</span>
@@ -311,7 +335,7 @@ export default function Insights() {
             </div>
           </div>
 
-          <div className="bg-root-card border border-root-border rounded-2xl p-6 shadow-sm flex flex-col">
+          <div className="surface-card motion-rise bg-root-card border border-root-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
             <div className="flex flex-col mb-6">
                  <h3 className="text-lg font-semibold text-content tracking-tight mb-1">Top Categories</h3>
                  <span className="text-sm font-semibold text-zinc-500">{metrics.categoryInsightStr}</span>
@@ -333,8 +357,8 @@ export default function Insights() {
                      <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#52525b" opacity={0.15} />
                      <XAxis type="number" hide />
                      <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{fill: '#71717a', fontSize: 11, fontWeight: 600}} width={90} />
-                     <Tooltip 
-                        cursor={{ fill: 'var(--color-root-input)', opacity: 0.6 }} 
+                     <Tooltip
+                        cursor={{ fill: 'var(--color-root-input)', opacity: 0.6 }}
                         content={({ active, payload }) => {
                           if (!active || !payload?.length) return null;
                           return (
@@ -346,7 +370,7 @@ export default function Insights() {
                               </div>
                             </div>
                           );
-                        }} 
+                        }}
                      />
                      <Bar dataKey="val" radius={[0, 4, 4, 0]} background={<CustomBarBackground />}>
                        {metrics.top5.map((entry: any, index: number) => (

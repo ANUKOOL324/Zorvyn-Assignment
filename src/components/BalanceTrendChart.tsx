@@ -38,7 +38,7 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
       .reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0);
 
     const data = buckets.map(b => {
-      const filtered = grouping === 'day' 
+      const filtered = grouping === 'day'
           ? transactions.filter(t => t.date === b.key)
           : transactions.filter(t => t.date.startsWith(b.key));
 
@@ -110,11 +110,11 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
     if (!points || !points.length) return null;
     const { x } = points[0];
     return (
-      <line 
-        x1={x} y1={0} 
-        x2={x} y2={height + 20} 
-        stroke="#71717a" 
-        strokeWidth={1} 
+      <line
+        x1={x} y1={0}
+        x2={x} y2={height + 20}
+        stroke="#71717a"
+        strokeWidth={1}
         strokeDasharray="4 4"
         opacity={0.5}
       />
@@ -123,7 +123,7 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
 
   const dynamicBg = useMemo(() => {
     const activeKeys = Object.entries(activeMetrics).filter(([_, v]) => v).map(([k]) => k);
-    
+
     if (activeKeys.length === 1) {
       const key = activeKeys[0];
       if (key === 'balance') return { backgroundColor: 'rgba(59, 130, 246, 0.04)', borderColor: 'rgba(59, 130, 246, 0.15)' };
@@ -132,9 +132,9 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
     }
 
     if (activeKeys.length === 2 && activeMetrics.income && activeMetrics.expenses) {
-      return { 
-        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(244, 63, 94, 0.03) 100%)', 
-        borderColor: 'rgba(120, 120, 120, 0.12)' 
+      return {
+        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(244, 63, 94, 0.03) 100%)',
+        borderColor: 'rgba(120, 120, 120, 0.12)'
       };
     }
 
@@ -149,7 +149,7 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
   }, [activeMetrics]);
 
   return (
-    <div 
+    <div
       className="bg-root-card border border-root-border rounded-2xl p-6 shadow-sm flex flex-col h-full transition-all duration-500 ease-in-out"
       style={dynamicBg}
     >
@@ -177,25 +177,25 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
               onClick={() => setActiveMetrics(prev => ({ ...prev, [m.id]: !prev[m.id as keyof typeof activeMetrics] }))}
               className={`
                 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 border border-transparent
-                ${activeMetrics[m.id as keyof typeof activeMetrics] 
-                  ? `${m.activeColor} shadow-sm` 
+                ${activeMetrics[m.id as keyof typeof activeMetrics]
+                  ? `${m.activeColor} shadow-sm`
                   : 'text-zinc-400 hover:bg-zinc-100/5 hover:text-zinc-500'}
               `}
             >
-              <div 
-                className="w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.1)] transition-transform duration-300" 
-                style={{ 
+              <div
+                className="w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.1)] transition-transform duration-300"
+                style={{
                   backgroundColor: m.color,
                   transform: activeMetrics[m.id as keyof typeof activeMetrics] ? 'scale(1.2)' : 'scale(1)',
                   boxShadow: activeMetrics[m.id as keyof typeof activeMetrics] ? `0 0 10px ${m.color}66` : 'none'
-                }} 
+                }}
               />
               {m.label}
             </button>
           ))}
         </div>
       </div>
-      
+
       {chartData.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center min-h-[320px] text-zinc-400">
            <p className="font-medium">No data for selected period</p>
@@ -218,27 +218,27 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
               <XAxis dataKey="label" axisLine={false} tickLine={false} dy={12} tick={{fill: '#a1a1aa', fontSize: 11, fontWeight: 500}} minTickGap={20} />
               <YAxis axisLine={false} tickLine={false} dx={-10} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} tick={{fill: '#a1a1aa', fontSize: 11, fontWeight: 500}} />
               <Tooltip content={<CustomTooltip />} cursor={<CustomCursor />} />
-              
+
               {activeMetrics.income && (
-                <Line 
-                   type="monotone" 
-                   dataKey="income" 
-                   name="Income" 
-                   stroke="#10b981" 
-                   strokeWidth={3} 
+                <Line
+                   type="monotone"
+                   dataKey="income"
+                   name="Income"
+                   stroke="#10b981"
+                   strokeWidth={3}
                    dot={false}
                    activeDot={{ r: 6, stroke: '#121212', strokeWidth: 2, fill: '#10b981' }}
                    animationDuration={1000}
                 />
               )}
-              
+
               {activeMetrics.expenses && (
-                <Line 
-                   type="monotone" 
-                   dataKey="expenses" 
-                   name="Expense" 
-                   stroke="#f43f5e" 
-                   strokeWidth={3} 
+                <Line
+                   type="monotone"
+                   dataKey="expenses"
+                   name="Expense"
+                   stroke="#f43f5e"
+                   strokeWidth={3}
                    dot={false}
                    activeDot={{ r: 6, stroke: '#121212', strokeWidth: 2, fill: '#f43f5e' }}
                    animationDuration={1000}
@@ -246,17 +246,17 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
               )}
 
               {activeMetrics.balance && (
-                <Area 
-                   type="monotone" 
-                   dataKey="balance" 
-                   name="Balance" 
-                   stroke="#3b82f6" 
-                   strokeWidth={3} 
+                <Area
+                   type="monotone"
+                   dataKey="balance"
+                   name="Balance"
+                   stroke="#3b82f6"
+                   strokeWidth={3}
                    strokeLinecap="round"
                    strokeLinejoin="round"
-                   fill="url(#balanceGradient)" 
-                   dot={false} 
-                   activeDot={{ r: 6, stroke: '#121212', strokeWidth: 2, fill: '#3b82f6', filter: 'url(#glow)' }} 
+                   fill="url(#balanceGradient)"
+                   dot={false}
+                   activeDot={{ r: 6, stroke: '#121212', strokeWidth: 2, fill: '#3b82f6', filter: 'url(#glow)' }}
                    animationDuration={1000}
                 />
               )}
