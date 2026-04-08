@@ -62,10 +62,10 @@ export default function TransactionTable() {
   };
 
   const SortIcon = ({ field }: { field: string }) => {
-    if (sort.field !== field) return <ChevronDown size={14} style={{ opacity: 0.3, marginLeft: 4 }} />;
+    if (sort.field !== field) return <ChevronDown size={14} className="ml-1 opacity-30" />;
     return sort.direction === 'asc'
-      ? <ChevronUp size={14} style={{ marginLeft: 4, color: 'var(--color-brand)' }} />
-      : <ChevronDown size={14} style={{ marginLeft: 4, color: 'var(--color-brand)' }} />;
+      ? <ChevronUp size={14} className="ml-1 text-brand" />
+      : <ChevronDown size={14} className="ml-1 text-brand" />;
   };
 
   const { totalInflow, totalOutflow } = useMemo(() => {
@@ -80,8 +80,8 @@ export default function TransactionTable() {
   }, [filtered]);
 
   return (
-    <div className="transactions-container max-w-full overflow-hidden">
-      <div className="hero-panel motion-rise flex min-w-0 max-w-full flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-root-border bg-root-card p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center">
+    <div className="flex max-w-full flex-col gap-4 overflow-hidden sm:gap-6">
+      <div className="relative flex min-w-0 max-w-full flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-root-border bg-root-card p-4 shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4 sm:p-5 lg:flex-row lg:items-center">
         <div className="min-w-0">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand">
             Ledger
@@ -92,7 +92,7 @@ export default function TransactionTable() {
           </p>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:min-w-[360px]">
+        <div className="flex w-full min-w-0 flex-col gap-3 lg:w-auto lg:min-w-[360px]">
           <div className="relative w-full">
             <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
@@ -104,15 +104,15 @@ export default function TransactionTable() {
             />
           </div>
           <div className="grid min-w-0 grid-cols-2 gap-2 sm:gap-3">
-            <div className="metric-pill">
-              <span>Inflow</span>
-              <strong className="flex min-w-0 items-center gap-1 text-emerald-500">
+            <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-root-input p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">Inflow</span>
+              <strong className="flex min-w-0 items-center gap-1 overflow-hidden text-[clamp(0.95rem,2.4vw,1.1rem)] font-black leading-tight tracking-[-0.04em] text-emerald-500">
                 <ArrowUpRight className="h-4 w-4" />{formatCurrency(totalInflow)}
               </strong>
             </div>
-            <div className="metric-pill">
-              <span>Outflow</span>
-              <strong className="flex min-w-0 items-center gap-1 text-finance-expense">
+            <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-root-input p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">Outflow</span>
+              <strong className="flex min-w-0 items-center gap-1 overflow-hidden text-[clamp(0.95rem,2.4vw,1.1rem)] font-black leading-tight tracking-[-0.04em] text-finance-expense">
                 <ArrowDownRight className="h-4 w-4" />{formatCurrency(totalOutflow)}
               </strong>
             </div>
@@ -120,20 +120,20 @@ export default function TransactionTable() {
         </div>
       </div>
 
-      <div className="flex max-w-full overflow-hidden flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex max-w-full flex-col gap-3 overflow-hidden sm:flex-row sm:items-center sm:justify-between">
         <div className="text-sm font-semibold text-zinc-500">Filter, sort, export, or add records.</div>
-        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-          <button className="btn btn-secondary h-11 px-5 rounded-xl border-root-border shadow-sm transition-all hover:bg-root-input max-sm:flex-1" onClick={() => exportToCSV(filtered)}>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <button className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-root-border bg-root-card px-3 text-xs font-semibold text-zinc-500 shadow-sm transition-all hover:-translate-y-px hover:border-root-border-hover hover:bg-root-input hover:text-content active:scale-95 max-sm:flex-1 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm" onClick={() => exportToCSV(filtered)}>
             <Download size={18} />
             <span>Export CSV</span>
           </button>
 
           {isAdmin && (
             <button
-              className="flex h-11 items-center justify-center gap-2 rounded-xl border-none bg-brand px-6 font-bold text-white shadow-lg shadow-brand/20 outline-none transition-all hover:brightness-110 active:scale-95 max-sm:flex-1 max-sm:px-4"
+              className="flex h-9 items-center justify-center gap-1.5 rounded-xl border-none bg-brand px-3 text-xs font-bold text-white shadow-lg shadow-brand/20 outline-none transition-all hover:brightness-110 active:scale-95 max-sm:flex-1 sm:h-11 sm:gap-2 sm:px-6 sm:text-sm"
               onClick={() => dispatch({ type: 'OPEN_MODAL' })}
             >
-              <Plus size={19} className="stroke-[2.5]" />
+              <Plus size={16} className="stroke-[2.5] sm:h-[19px] sm:w-[19px]" />
               <span className="min-w-0 truncate">Add Transaction</span>
             </button>
           )}
@@ -142,29 +142,29 @@ export default function TransactionTable() {
 
       <TransactionFilters />
 
-      <div className="tx-mobile-list max-w-full overflow-hidden">
+      <div className="relative z-[1] grid max-w-full gap-3 overflow-hidden md:hidden">
         {filtered.map((t, index) => (
-          <article key={t.id} className="tx-mobile-card motion-rise" style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="tx-icon-box shrink-0">{CATEGORY_ICONS[t.category] || 'Box'}</div>
+          <article key={t.id} className="rounded-2xl border border-root-border bg-root-card p-4 shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex items-start justify-between gap-3 max-[380px]:flex-col">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-root-border bg-root-input text-lg shadow-inner">{CATEGORY_ICONS[t.category] || 'Box'}</div>
                 <div className="min-w-0">
                   <h3 className="truncate font-bold text-content">{t.description}</h3>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">{formatDateShort(t.date)} / {t.category}</p>
                 </div>
               </div>
-              <span className={`tx-amount ${t.type} shrink-0 text-right text-base`}>
+              <span className={`shrink-0 text-right text-base font-bold tabular-nums max-[380px]:w-full max-[380px]:text-left ${t.type === 'income' ? 'text-finance-income' : 'text-finance-expense'}`}>
                 {t.type === 'income' ? '+' : '-'}{formatCurrency(t.amount)}
               </span>
             </div>
             <div className="mt-4 flex items-center justify-between gap-3">
-              <span className={`status-badge ${t.type}`}>{t.type}</span>
+              <span className={`inline-flex rounded-full border px-2.5 py-1 text-[0.7rem] font-bold uppercase ${t.type === 'income' ? 'border-finance-income/20 bg-finance-income/15 text-finance-income' : 'border-finance-expense/20 bg-finance-expense/15 text-finance-expense'}`}>{t.type}</span>
               {isAdmin && (
                 <div className="flex justify-end gap-2">
-                  <button className="btn btn-secondary" style={{ padding: 8, opacity: 0.75 }} onClick={() => dispatch({ type: 'OPEN_MODAL', payload: t })}>
+                  <button className="flex items-center justify-center gap-2 rounded-xl border border-root-border bg-root-card p-2 text-sm font-semibold text-zinc-500 opacity-75 transition-all hover:-translate-y-px hover:bg-root-input hover:text-content active:scale-95" onClick={() => dispatch({ type: 'OPEN_MODAL', payload: t })}>
                     <Pencil size={14} />
                   </button>
-                  <button className="btn btn-secondary" style={{ padding: 8, opacity: 0.75, color: 'var(--color-finance-expense)' }} onClick={() => { if (confirm('Delete this transaction?')) dispatch({ type: 'DELETE_TRANSACTION', payload: t.id }); }}>
+                  <button className="flex items-center justify-center gap-2 rounded-xl border border-root-border bg-root-card p-2 text-sm font-semibold text-finance-expense opacity-75 transition-all hover:-translate-y-px hover:bg-root-input active:scale-95" onClick={() => { if (confirm('Delete this transaction?')) dispatch({ type: 'DELETE_TRANSACTION', payload: t.id }); }}>
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -173,58 +173,58 @@ export default function TransactionTable() {
           </article>
         ))}
         {filtered.length === 0 && (
-          <div className="tx-mobile-card py-12 text-center text-sm font-semibold text-zinc-500">
+          <div className="rounded-2xl border border-root-border bg-root-card p-4 py-12 text-center text-sm font-semibold text-zinc-500 shadow-sm backdrop-blur-lg">
             No transactions found for these filters.
           </div>
         )}
       </div>
 
-      <div className="tx-card motion-rise">
-        <div className="tx-table-wrapper">
-          <table className="tx-table">
+      <div className="relative z-[1] hidden overflow-hidden rounded-2xl border border-root-border bg-root-card shadow-[var(--shadow-md)] backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4 md:block">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left">
             <thead>
               <tr>
-                <th className="hidden md:table-cell" onClick={() => handleSort('date')}>Date <SortIcon field="date" /></th>
-                <th onClick={() => handleSort('description')}>Description <SortIcon field="description" /></th>
-                <th className="hidden sm:table-cell" onClick={() => handleSort('category')}>Category <SortIcon field="category" /></th>
-                <th className="hidden lg:table-cell" onClick={() => handleSort('type')}>Type <SortIcon field="type" /></th>
-                <th onClick={() => handleSort('amount')}>Amount <SortIcon field="amount" /></th>
-                {isAdmin && <th style={{ textAlign: 'right' }}>Actions</th>}
+                <th className="hidden cursor-pointer border-b border-root-border bg-root-input px-5 py-4 text-xs font-bold uppercase tracking-wide text-zinc-500 hover:text-content md:table-cell" onClick={() => handleSort('date')}>Date <SortIcon field="date" /></th>
+                <th className="cursor-pointer border-b border-root-border bg-root-input px-5 py-4 text-xs font-bold uppercase tracking-wide text-zinc-500 hover:text-content" onClick={() => handleSort('description')}>Description <SortIcon field="description" /></th>
+                <th className="hidden cursor-pointer border-b border-root-border bg-root-input px-5 py-4 text-xs font-bold uppercase tracking-wide text-zinc-500 hover:text-content sm:table-cell" onClick={() => handleSort('category')}>Category <SortIcon field="category" /></th>
+                <th className="hidden cursor-pointer border-b border-root-border bg-root-input px-5 py-4 text-xs font-bold uppercase tracking-wide text-zinc-500 hover:text-content lg:table-cell" onClick={() => handleSort('type')}>Type <SortIcon field="type" /></th>
+                <th className="cursor-pointer border-b border-root-border bg-root-input px-5 py-4 text-xs font-bold uppercase tracking-wide text-zinc-500 hover:text-content" onClick={() => handleSort('amount')}>Amount <SortIcon field="amount" /></th>
+                {isAdmin && <th className="border-b border-root-border bg-root-input px-5 py-4 text-right text-xs font-bold uppercase tracking-wide text-zinc-500">Actions</th>}
               </tr>
             </thead>
             <tbody>
               {filtered.map((t) => (
-                <tr key={t.id} className="tx-row">
-                  <td className="hidden md:table-cell" style={{ minWidth: 120 }}>{formatDateShort(t.date)}</td>
-                  <td>
-                    <div className="tx-desc-cell">
-                      <div className="tx-icon-box shrink-0">{CATEGORY_ICONS[t.category] || 'Box'}</div>
+                <tr key={t.id} className="hover:bg-root-card-hover">
+                  <td className="hidden min-w-[120px] border-b border-root-border px-5 py-4 text-sm text-zinc-500 md:table-cell">{formatDateShort(t.date)}</td>
+                  <td className="border-b border-root-border px-5 py-4 text-sm text-zinc-500">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-root-border bg-root-input text-lg shadow-inner">{CATEGORY_ICONS[t.category] || 'Box'}</div>
                       <div className="flex min-w-0 flex-col">
-                        <span className="tx-description truncate">{t.description}</span>
+                        <span className="truncate font-semibold tracking-tight text-content">{t.description}</span>
                         <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 md:hidden">{formatDateShort(t.date)}</span>
                       </div>
                     </div>
                   </td>
-                  <td className="hidden sm:table-cell">
-                    <span className="status-badge bg-zinc-200/50 text-zinc-600 dark:bg-white/5 dark:text-zinc-400" style={{ textTransform: 'none' }}>
+                  <td className="hidden border-b border-root-border px-5 py-4 text-sm text-zinc-500 sm:table-cell">
+                    <span className="inline-flex rounded-full bg-zinc-200/50 px-2.5 py-1 text-[0.7rem] font-bold text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
                       {t.category}
                     </span>
                   </td>
-                  <td className="hidden lg:table-cell">
-                    <span className={`status-badge ${t.type}`}>{t.type}</span>
+                  <td className="hidden border-b border-root-border px-5 py-4 text-sm text-zinc-500 lg:table-cell">
+                    <span className={`inline-flex rounded-full border px-2.5 py-1 text-[0.7rem] font-bold uppercase ${t.type === 'income' ? 'border-finance-income/20 bg-finance-income/15 text-finance-income' : 'border-finance-expense/20 bg-finance-expense/15 text-finance-expense'}`}>{t.type}</span>
                   </td>
-                  <td style={{ minWidth: 100 }}>
-                    <span className={`tx-amount ${t.type} text-sm md:text-base`}>
+                  <td className="min-w-[100px] border-b border-root-border px-5 py-4 text-sm text-zinc-500">
+                    <span className={`text-sm font-bold tabular-nums md:text-base ${t.type === 'income' ? 'text-finance-income' : 'text-finance-expense'}`}>
                       {t.type === 'income' ? '+' : '-'}{formatCurrency(t.amount)}
                     </span>
                   </td>
                   {isAdmin && (
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 4 }}>
-                        <button className="btn btn-secondary" style={{ padding: 6, opacity: 0.65 }} onClick={() => dispatch({ type: 'OPEN_MODAL', payload: t })}>
+                    <td className="border-b border-root-border px-5 py-4 text-right text-sm text-zinc-500">
+                      <div className="flex justify-end gap-1">
+                        <button className="flex items-center justify-center gap-2 rounded-xl border border-root-border bg-root-card p-1.5 text-sm font-semibold text-zinc-500 opacity-65 transition-all hover:-translate-y-px hover:bg-root-input hover:text-content active:scale-95" onClick={() => dispatch({ type: 'OPEN_MODAL', payload: t })}>
                           <Pencil size={14} />
                         </button>
-                        <button className="btn btn-secondary" style={{ padding: 6, opacity: 0.65, color: 'var(--color-finance-expense)' }} onClick={() => { if (confirm('Delete this transaction?')) dispatch({ type: 'DELETE_TRANSACTION', payload: t.id }); }}>
+                        <button className="flex items-center justify-center gap-2 rounded-xl border border-root-border bg-root-card p-1.5 text-sm font-semibold text-finance-expense opacity-65 transition-all hover:-translate-y-px hover:bg-root-input active:scale-95" onClick={() => { if (confirm('Delete this transaction?')) dispatch({ type: 'DELETE_TRANSACTION', payload: t.id }); }}>
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -234,7 +234,7 @@ export default function TransactionTable() {
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={isAdmin ? 6 : 5} className="text-zinc-500 dark:text-zinc-400" style={{ textAlign: 'center', padding: '60px 0' }}>
+                  <td colSpan={isAdmin ? 6 : 5} className="px-5 py-[60px] text-center text-zinc-500 dark:text-zinc-400">
                     No transactions found for these filters.
                   </td>
                 </tr>

@@ -39,24 +39,23 @@ export default function Sidebar() {
     <>
       {mobileOpen && (
         <div 
-          className="md:hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[99] animate-fade-in" 
+          className="md:hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[300] animate-fade-in" 
           onClick={() => dispatch({ type: 'TOGGLE_MOBILE_SIDEBAR', payload: false })} 
         />
       )}
 
       <aside className={`
-        fixed md:static inset-y-0 left-0 z-[100] w-[260px] flex flex-col
+        fixed md:static inset-y-0 left-0 z-[310] w-[260px] flex flex-col
         border-r border-root-border-sidebar/40
         backdrop-blur-xl
         transition-transform duration-300 ease-in-out
         ${mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'}
-      `} style={{
-        backgroundColor: 'var(--bg-sidebar)',
-      }}>
+        bg-[var(--bg-sidebar)]
+      `}>
 
         <div className="flex items-center gap-3 p-6 pb-2">
-          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand via-rose-600 to-rose-900 shadow-lg shadow-brand/40 overflow-hidden shrink-0 glass-border">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-shimmer"></div>
+          <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand via-rose-600 to-rose-900 shadow-lg shadow-brand/40 overflow-hidden shrink-0 border border-white/10">
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-50 animate-pulse"></div>
             <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent opacity-50"></div>
             <Command strokeWidth={2.5} size={20} className="text-white relative z-10 drop-shadow-sm" />
           </div>

@@ -48,8 +48,8 @@ export default function Dashboard() {
   const ranges: TimeRange[] = ['7D', '1M', '3M', '6M', '1Y', 'ALL', 'CUSTOM'];
 
   return (
-    <div className="modern-page flex flex-col gap-5 sm:gap-6 animate-in slide-in-from-bottom-4 duration-500 fade-in">
-      <section className="hero-panel motion-rise overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 shadow-sm sm:p-6">
+    <div className="flex w-full flex-col gap-5 sm:gap-6 animate-in slide-in-from-bottom-4 duration-500 fade-in">
+      <section className="relative overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 shadow-sm backdrop-blur-lg sm:p-6">
         <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-brand">
@@ -64,11 +64,11 @@ export default function Dashboard() {
             </p>
           </div>
           <div className="grid w-full grid-cols-2 gap-3 sm:w-auto sm:min-w-[320px]">
-            <div className="metric-pill">
+            <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-root-input p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
               <span>Income</span>
               <strong className="text-emerald-500">{formatCurrency(rangeIncome)}</strong>
             </div>
-            <div className="metric-pill">
+            <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-root-input p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
               <span>Expenses</span>
               <strong className="text-finance-expense">{formatCurrency(rangeExpense)}</strong>
             </div>
@@ -78,7 +78,7 @@ export default function Dashboard() {
 
       <SummaryCards transactions={filteredTransactions} label={activeRangeLabel} />
 
-      <div className="surface-card motion-rise flex flex-col justify-between gap-4 rounded-2xl border border-root-border bg-root-card p-4 shadow-sm xl:flex-row xl:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-root-border bg-root-card p-4 shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4 xl:flex-row xl:items-center">
         <div className="flex items-center gap-3 rounded-xl border border-brand/20 bg-brand/10 px-4 py-2">
           <Calendar className="h-5 w-5 text-brand" />
           <h2 className="text-sm font-bold tracking-wide text-brand">{activeRangeLabel}</h2>
@@ -96,7 +96,7 @@ export default function Dashboard() {
               />
             </div>
           )}
-          <div className="scroll-tabs flex max-w-full shrink-0 overflow-x-auto rounded-xl border border-root-border bg-root-input p-1">
+          <div className="flex max-w-full shrink-0 overflow-x-auto rounded-xl border border-root-border bg-root-input p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {ranges.map((range) => (
               <button
                 key={range}
@@ -124,7 +124,7 @@ export default function Dashboard() {
         <SpendingPieChart transactions={filteredTransactions} />
       </div>
 
-      <div className="surface-card motion-rise rounded-2xl border border-root-border bg-root-card p-4 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-root-border bg-root-card p-4 shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4 sm:p-6">
         <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-lg font-bold tracking-tight text-content">Recent Transactions</h3>
@@ -139,7 +139,7 @@ export default function Dashboard() {
           {recentTransactions.map((tx, index) => (
             <div
               key={tx.id}
-              className={`transaction-list-item flex items-center rounded-xl px-3 py-3 sm:rounded-none sm:px-0 sm:py-4 ${
+              className={`flex items-center rounded-xl px-3 py-3 transition duration-200 hover:-translate-y-px hover:bg-root-input sm:rounded-none sm:px-0 sm:py-4 ${
                 index !== recentTransactions.length - 1 ? 'sm:border-b sm:border-root-border' : ''
               }`}
             >
