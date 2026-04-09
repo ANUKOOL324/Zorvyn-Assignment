@@ -7,7 +7,7 @@ import { CATEGORY_ICONS } from '../data/mockData';
 import DateModeSelector from '../components/DateModeSelector';
 
 const InsightCard = ({ title, icon, iconBg, iconColor, value, subtext, valueColor = "text-content" }: any) => (
-  <div className="surface-card motion-rise bg-root-card border border-root-border rounded-2xl p-5 shadow-sm flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+  <div className="bg-root-card border border-root-border rounded-2xl p-5 shadow-sm backdrop-blur-lg flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl animate-in fade-in slide-in-from-bottom-4">
     <div className="flex items-center justify-between">
       <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-500">{title}</span>
       <div className={`flex items-center justify-center w-8 h-8 rounded-lg ${iconBg} ${iconColor} shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)]`}>
@@ -33,7 +33,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
       {payload.map((p: any, i: number) => (
         <div key={i} className="flex items-center justify-between gap-4 text-sm font-semibold">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: p.color }}></div>
+            <div className={`w-2 h-2 rounded-full ${p.name === 'Income' ? 'bg-emerald-500' : 'bg-rose-500'}`}></div>
             <span className="text-zinc-500">{p.name}</span>
           </div>
           <span className={p.name === 'Income' ? 'text-emerald-500' : 'text-rose-500'}>
@@ -184,8 +184,8 @@ export default function Insights() {
   }, [timeRange, customMode, customStart, customEnd, state.transactions]);
 
   return (
-    <div className="modern-page animate-in slide-in-from-bottom-4 duration-500 fade-in py-1 sm:py-2 flex flex-col gap-5 sm:gap-6">
-      <section className="hero-panel motion-rise overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 sm:p-6 shadow-sm">
+    <div className="w-full animate-in slide-in-from-bottom-4 duration-500 fade-in py-1 sm:py-2 flex flex-col gap-5 sm:gap-6">
+      <section className="relative overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 sm:p-6 shadow-sm backdrop-blur-lg">
         <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-indigo-500">
@@ -197,11 +197,11 @@ export default function Insights() {
             </p>
           </div>
           <div className="grid w-full grid-cols-2 gap-3 sm:w-auto sm:min-w-[320px]">
-            <div className="metric-pill">
+            <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-root-input p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
               <span>Income</span>
               <strong className="text-emerald-500">{formatCurrency(metrics.income)}</strong>
             </div>
-            <div className="metric-pill">
+            <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-[var(--border-color)] bg-root-input p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
               <span>Expense</span>
               <strong className="text-finance-expense">{formatCurrency(metrics.expense)}</strong>
             </div>
@@ -209,7 +209,7 @@ export default function Insights() {
         </div>
       </section>
 
-      <div className="surface-card motion-rise flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-root-card p-4 rounded-2xl border border-root-border shadow-sm">
+      <div className="overflow-hidden flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-root-card p-4 rounded-2xl border border-root-border shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4">
          <div className="flex items-center gap-3 bg-indigo-500/10 px-4 py-2 rounded-xl border border-indigo-500/20">
            <Calendar className="w-5 h-5 text-indigo-500" />
            <h2 className="text-sm font-bold text-indigo-500 tracking-wide">{metrics.activeRangeLabel}</h2>
@@ -227,7 +227,7 @@ export default function Insights() {
                   />
                </div>
             )}
-            <div className="scroll-tabs flex max-w-full overflow-x-auto bg-root-input border border-root-border p-1 rounded-xl shrink-0">
+            <div className="flex max-w-full overflow-x-auto bg-root-input border border-root-border p-1 rounded-xl shrink-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                {ranges.map(r => (
                  <button
                    key={r}
@@ -284,7 +284,7 @@ export default function Insights() {
          />
       </div>
 
-      <div className="surface-card motion-rise bg-indigo-500/10 border border-indigo-500/20 p-5 rounded-2xl flex flex-col gap-3 relative overflow-hidden">
+      <div className="bg-indigo-500/10 border border-indigo-500/20 p-5 rounded-2xl flex flex-col gap-3 relative overflow-hidden shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4">
          <div className="absolute -right-6 top-1/2 -translate-y-1/2 text-indigo-500/5 scale-[2.5] pointer-events-none">
            <Target size={180} />
          </div>
@@ -302,7 +302,7 @@ export default function Insights() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 mb-6">
-          <div className="surface-card motion-rise bg-root-card border border-root-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
+          <div className="bg-root-card border border-root-border rounded-2xl p-5 sm:p-6 shadow-sm backdrop-blur-lg flex flex-col animate-in fade-in slide-in-from-bottom-4">
             <div className="flex flex-col mb-6">
                  <h3 className="text-lg font-semibold text-content tracking-tight mb-1">Income vs Expenses</h3>
                  <span className="text-sm font-semibold text-zinc-500">{metrics.chartInsightStr}</span>
@@ -335,7 +335,7 @@ export default function Insights() {
             </div>
           </div>
 
-          <div className="surface-card motion-rise bg-root-card border border-root-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
+          <div className="bg-root-card border border-root-border rounded-2xl p-5 sm:p-6 shadow-sm backdrop-blur-lg flex flex-col animate-in fade-in slide-in-from-bottom-4">
             <div className="flex flex-col mb-6">
                  <h3 className="text-lg font-semibold text-content tracking-tight mb-1">Top Categories</h3>
                  <span className="text-sm font-semibold text-zinc-500">{metrics.categoryInsightStr}</span>

@@ -17,22 +17,47 @@ export default function TransactionFilters() {
   const { filters } = state;
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const datePanelRef = useRef<HTMLDivElement>(null);
+  const [isMobileView, setIsMobileView] = useState(false);
 
   const [isTypeOpen, setIsTypeOpen] = useState(false);
   const typeRef = useRef<HTMLDivElement>(null);
+  const typePanelRef = useRef<HTMLDivElement>(null);
 
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const categoryRef = useRef<HTMLDivElement>(null);
+  const categoryPanelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 639px)');
+    const updateMobileView = () => setIsMobileView(media.matches);
+    updateMobileView();
+    media.addEventListener('change', updateMobileView);
+    return () => media.removeEventListener('change', updateMobileView);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (
+        popoverRef.current &&
+        !popoverRef.current.contains(target) &&
+        (!datePanelRef.current || !datePanelRef.current.contains(target))
+      ) {
         setIsPopoverOpen(false);
       }
-      if (typeRef.current && !typeRef.current.contains(event.target as Node)) {
+      if (
+        typeRef.current &&
+        !typeRef.current.contains(target) &&
+        (!typePanelRef.current || !typePanelRef.current.contains(target))
+      ) {
         setIsTypeOpen(false);
       }
-      if (categoryRef.current && !categoryRef.current.contains(event.target as Node)) {
+      if (
+        categoryRef.current &&
+        !categoryRef.current.contains(target) &&
+        (!categoryPanelRef.current || !categoryPanelRef.current.contains(target))
+      ) {
         setIsCategoryOpen(false);
       }
     }
@@ -62,11 +87,113 @@ export default function TransactionFilters() {
     dispatch({ type: 'SET_FILTER', payload: { datePreset: mode === 'single-day' ? 'specific' : 'range' } });
   };
 
+  const categoryDropdown = (
+    <div
+      ref={categoryPanelRef}
+      className="absolute left-0 top-[calc(100%+8px)] z-[160] max-h-[min(340px,56dvh)] w-full min-w-[240px] overflow-y-auto rounded-2xl border border-root-border bg-root-dropdown p-2 text-content shadow-[0_24px_70px_rgba(0,0,0,0.28)] ring-1 ring-root-border/60 animate-in fade-in zoom-in-95 slide-in-from-top-1 duration-200 max-sm:min-w-0 max-sm:w-full [scrollbar-width:thin] [scrollbar-color:rgba(244,63,94,0.45)_transparent]"
+    >
+      <div className="px-3 pb-2 pt-1 text-[10px] font-black uppercase tracking-[0.18em] text-zinc-500">Choose category</div>
+      <button
+        onClick={() => {
+          dispatch({ type: 'SET_FILTER', payload: { category: 'all' } });
+          setIsCategoryOpen(false);
+        }}
+        className={`mb-1 flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-all ${
+          filters.category === 'all'
+            ? 'bg-brand/10 text-brand ring-1 ring-brand/20'
+            : 'text-zinc-500 hover:bg-root-input hover:text-content'
+        }`}
+      >
+        <span>All Categories</span>
+      </button>
+      {ALL_CATEGORIES.map((category) => (
+        <button
+          key={category}
+          onClick={() => {
+            dispatch({ type: 'SET_FILTER', payload: { category } });
+            setIsCategoryOpen(false);
+          }}
+          className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-all ${
+            filters.category === category
+              ? 'bg-brand/10 text-brand ring-1 ring-brand/20'
+              : 'text-zinc-500 hover:bg-root-input hover:text-content'
+          }`}
+        >
+          <span className="truncate">{category}</span>
+        </button>
+      ))}
+    </div>
+  );
+
+  const typeDropdown = (
+    <div
+      ref={typePanelRef}
+      className="absolute left-0 top-[calc(100%+8px)] z-[160] max-h-[min(260px,48dvh)] w-full min-w-[190px] overflow-y-auto rounded-2xl border border-root-border bg-root-dropdown p-2 text-content shadow-[0_24px_70px_rgba(0,0,0,0.28)] ring-1 ring-root-border/60 animate-in fade-in zoom-in-95 slide-in-from-top-1 duration-200 max-sm:min-w-0 max-sm:w-full [scrollbar-width:thin] [scrollbar-color:rgba(244,63,94,0.45)_transparent]"
+    >
+      <div className="px-3 pb-2 pt-1 text-[10px] font-black uppercase tracking-[0.18em] text-zinc-500">Transaction type</div>
+      {[
+        { value: 'all', label: 'All Types', hint: 'Everything' },
+        { value: 'income', label: 'Income', hint: 'Money in' },
+        { value: 'expense', label: 'Expense', hint: 'Money out' }
+      ].map((option) => (
+        <button
+          key={option.value}
+          onClick={() => {
+            dispatch({ type: 'SET_FILTER', payload: { type: option.value } });
+            setIsTypeOpen(false);
+          }}
+          className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-all ${
+            filters.type === option.value
+              ? 'bg-brand/10 text-brand ring-1 ring-brand/20'
+              : 'text-zinc-500 hover:bg-root-input hover:text-content'
+          }`}
+        >
+          <span className="flex flex-col leading-tight">
+            <span>{option.label}</span>
+            <span className="text-[11px] font-semibold text-zinc-500">{option.hint}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+
+  const dateDropdown = (
+    <div
+      ref={datePanelRef}
+      className={`z-[170] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-root-border bg-root-dropdown p-3 text-content shadow-[0_24px_70px_rgba(0,0,0,0.28)] ring-1 ring-root-border/60 backdrop-blur-xl animate-in fade-in zoom-in-95 slide-in-from-top-1 duration-200 sm:p-4 [scrollbar-width:thin] [scrollbar-color:rgba(244,63,94,0.45)_transparent] ${
+        isMobileView
+          ? 'absolute left-0 right-0 top-[calc(100%+8px)]'
+          : 'absolute right-0 top-[calc(100%+8px)] w-[min(420px,calc(100vw-1.5rem))] min-w-[320px]'
+      }`}
+    >
+      <div className="flex flex-col gap-3">
+        <div className="mb-1 flex items-center justify-between text-zinc-500">
+          <span className="text-xs font-bold uppercase tracking-wider">Custom Selection</span>
+          <button
+            onClick={() => dispatch({ type: 'SET_FILTER', payload: { datePreset: 'range', dateFrom: '', dateTo: '' } })}
+            className="text-xs font-semibold text-brand hover:text-rose-400 transition-colors"
+          >
+            Clear
+          </button>
+        </div>
+        <DateModeSelector
+          mode={filters.datePreset === 'specific' ? 'single-day' : 'date-range'}
+          onModeChange={handleCustomModeChange}
+          startDate={filters.dateFrom}
+          onStartDateChange={(val) => dispatch({ type: 'SET_FILTER', payload: { dateFrom: val }})}
+          endDate={filters.dateTo}
+          onEndDateChange={(val) => dispatch({ type: 'SET_FILTER', payload: { dateTo: val }})}
+          premium
+        />
+      </div>
+    </div>
+  );
+
   return (
-    <div className="surface-card relative z-[80] flex w-full min-w-0 flex-wrap items-center gap-3 overflow-visible rounded-2xl border border-root-border bg-root-card/50 p-4 shadow-sm sm:gap-4">
+    <div className="relative z-[40] isolate flex w-full min-w-0 flex-col items-stretch gap-3 overflow-visible rounded-2xl border border-root-border bg-root-card/70 p-4 shadow-sm backdrop-blur-lg sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
 
 
-      <div className="relative z-[90] min-w-[170px] max-sm:w-full" ref={categoryRef}>
+      <div className={`relative w-full sm:min-w-[170px] sm:w-auto ${isCategoryOpen ? 'z-[150]' : 'z-[50]'}`} ref={categoryRef}>
         <button
           onClick={() => {
             setIsCategoryOpen(!isCategoryOpen);
@@ -80,48 +207,14 @@ export default function TransactionFilters() {
             <span className="mt-1 max-w-[130px] truncate text-sm font-bold text-content">{filters.category === 'all' ? 'All Categories' : filters.category}</span>
           </span>
           <ChevronDown
-            className="text-zinc-500 w-4 h-4 shrink-0 transition-transform duration-200"
-            style={{ transform: isCategoryOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+            className={`text-zinc-500 w-4 h-4 shrink-0 transition-transform duration-200 ${isCategoryOpen ? 'rotate-180' : ''}`}
           />
         </button>
 
-        {isCategoryOpen && (
-          <div className="dropdown-panel absolute left-0 top-[calc(100%+10px)] z-[999] w-full min-w-[240px] max-h-[340px] overflow-y-auto rounded-2xl border border-white/80 bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5 animate-in fade-in zoom-in-95 slide-in-from-top-1 duration-200 max-sm:min-w-0 max-sm:w-full dark:border-white/10 dark:bg-zinc-950 dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] dark:ring-white/10">
-            <div className="px-3 pb-2 pt-1 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400 dark:text-zinc-500">Choose category</div>
-            <button
-              onClick={() => {
-                dispatch({ type: 'SET_FILTER', payload: { category: 'all' } });
-                setIsCategoryOpen(false);
-              }}
-              className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between mb-1 ${
-                filters.category === 'all'
-                  ? 'bg-rose-50 text-brand ring-1 ring-brand/15 dark:bg-brand/10 dark:text-brand dark:ring-brand/20'
-                  : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white'
-              }`}
-            >
-              <span>All Categories</span>
-            </button>
-            {ALL_CATEGORIES.map((category) => (
-              <button
-                key={category}
-                onClick={() => {
-                  dispatch({ type: 'SET_FILTER', payload: { category } });
-                  setIsCategoryOpen(false);
-                }}
-                className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between ${
-                  filters.category === category
-                    ? 'bg-rose-50 text-brand ring-1 ring-brand/15 dark:bg-brand/10 dark:text-brand dark:ring-brand/20'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white'
-                }`}
-              >
-                <span className="truncate">{category}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        {isCategoryOpen && categoryDropdown}
       </div>
 
-      <div className="relative z-[90] min-w-[150px] max-sm:w-full" ref={typeRef}>
+      <div className={`relative w-full sm:min-w-[150px] sm:w-auto ${isTypeOpen ? 'z-[150]' : 'z-[50]'}`} ref={typeRef}>
         <button
           onClick={() => {
             setIsTypeOpen(!isTypeOpen);
@@ -137,42 +230,14 @@ export default function TransactionFilters() {
             </span>
           </span>
           <ChevronDown
-            className="text-zinc-500 w-4 h-4 shrink-0 transition-transform duration-200"
-            style={{ transform: isTypeOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+            className={`text-zinc-500 w-4 h-4 shrink-0 transition-transform duration-200 ${isTypeOpen ? 'rotate-180' : ''}`}
           />
         </button>
 
-        {isTypeOpen && (
-          <div className="dropdown-panel absolute left-0 top-[calc(100%+10px)] z-[999] w-full min-w-[190px] rounded-2xl border border-white/80 bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5 animate-in fade-in zoom-in-95 slide-in-from-top-1 duration-200 max-sm:min-w-0 max-sm:w-full dark:border-white/10 dark:bg-zinc-950 dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] dark:ring-white/10">
-            <div className="px-3 pb-2 pt-1 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400 dark:text-zinc-500">Transaction type</div>
-            {[
-              { value: 'all', label: 'All Types', hint: 'Everything' },
-              { value: 'income', label: 'Income', hint: 'Money in' },
-              { value: 'expense', label: 'Expense', hint: 'Money out' }
-            ].map((option) => (
-              <button
-                key={option.value}
-                onClick={() => {
-                  dispatch({ type: 'SET_FILTER', payload: { type: option.value } });
-                  setIsTypeOpen(false);
-                }}
-                className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-between ${
-                  filters.type === option.value
-                    ? 'bg-rose-50 text-brand ring-1 ring-brand/15 dark:bg-brand/10 dark:text-brand dark:ring-brand/20'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white'
-                }`}
-              >
-                <span className="flex flex-col leading-tight">
-                  <span>{option.label}</span>
-                  <span className="text-[11px] font-semibold text-slate-400 dark:text-zinc-500">{option.hint}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
+        {isTypeOpen && typeDropdown}
       </div>
 
-      <div className="relative z-[90] flex min-w-0 flex-1 items-center gap-3 overflow-visible max-sm:w-full" ref={popoverRef}>
+      <div className="relative z-[50] flex min-w-0 w-full flex-1 items-center gap-3 overflow-visible" ref={popoverRef}>
          <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl bg-root-input border border-root-border text-zinc-500 shrink-0 shadow-inner">
            <Calendar className="w-4 h-4 text-emerald-500" />
          </div>
@@ -206,38 +271,15 @@ export default function TransactionFilters() {
                     : 'text-zinc-500 hover:text-content hover:bg-root-surface/40 active:scale-95'
                 }`}
               >
-                Custom <ChevronDown className="w-3.5 h-3.5 shrink-0 transition-transform duration-200" style={{ transform: isPopoverOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}/>
+                Custom <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${isPopoverOpen ? 'rotate-180' : ''}`}/>
               </button>
             </div>
          </div>
-         {isPopoverOpen && (
-           <div className="dropdown-panel absolute left-0 right-0 top-[calc(100%+12px)] z-[1000] rounded-2xl border border-white/80 bg-white p-3 shadow-[0_24px_70px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5 animate-in fade-in zoom-in-95 slide-in-from-top-1 duration-200 sm:left-auto sm:right-0 sm:w-[420px] sm:p-4 dark:border-white/10 dark:bg-zinc-950 dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] dark:ring-white/10">
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between mb-1 text-slate-400 dark:text-zinc-500">
-                   <span className="text-xs font-bold uppercase tracking-wider">Custom Selection</span>
-                   <button
-                     onClick={() => dispatch({ type: 'SET_FILTER', payload: { datePreset: 'range', dateFrom: '', dateTo: '' } })}
-                     className="text-xs font-semibold text-brand hover:text-rose-400 transition-colors"
-                   >
-                     Clear
-                   </button>
-                </div>
-                <DateModeSelector
-                  mode={filters.datePreset === 'specific' ? 'single-day' : 'date-range'}
-                  onModeChange={handleCustomModeChange}
-                  startDate={filters.dateFrom}
-                  onStartDateChange={(val) => dispatch({ type: 'SET_FILTER', payload: { dateFrom: val }})}
-                  endDate={filters.dateTo}
-                  onEndDateChange={(val) => dispatch({ type: 'SET_FILTER', payload: { dateTo: val }})}
-                  premium
-                />
-              </div>
-           </div>
-         )}
+         {isPopoverOpen && dateDropdown}
       </div>
 
       <button
-        className="btn btn-secondary h-10 shrink-0 ml-auto max-sm:ml-0 max-sm:w-full"
+        className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-root-border bg-root-card px-5 text-sm font-semibold text-zinc-500 transition-all hover:-translate-y-px hover:border-root-border-hover hover:bg-root-input hover:text-content active:scale-95 sm:ml-auto"
         onClick={() => dispatch({ type: 'RESET_FILTERS' })}
       >
         Reset

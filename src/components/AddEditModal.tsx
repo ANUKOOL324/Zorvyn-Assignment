@@ -23,7 +23,7 @@ const CustomSelect = ({ options, value, onChange }: { options: string[], value: 
         className={`w-full h-[42px] px-3.5 bg-root-input border ${isOpen ? 'border-brand ring-2 ring-brand/20' : 'border-root-border hover:border-zinc-500/50'} rounded-xl text-sm font-semibold text-content flex items-center justify-between transition-all outline-none`}
       >
         <span className="capitalize text-content">{value}</span>
-        <ChevronDown className="w-4 h-4 text-zinc-500 transition-transform duration-200 shrink-0" style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+        <ChevronDown className={`w-4 h-4 text-zinc-500 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (

@@ -35,6 +35,37 @@ const renderActiveShape = (props: any) => {
 
 const ActivePie = Pie as any;
 
+const categoryBgClass = (name: string) => ({
+  'Food & Dining': 'bg-orange-500',
+  Transport: 'bg-blue-500',
+  Entertainment: 'bg-purple-500',
+  Utilities: 'bg-cyan-500',
+  Healthcare: 'bg-emerald-500',
+  Shopping: 'bg-brand',
+  Travel: 'bg-yellow-500',
+  Education: 'bg-indigo-500',
+  Rent: 'bg-slate-500',
+  Salary: 'bg-green-500',
+  Freelance: 'bg-emerald-400',
+  Investment: 'bg-lime-400',
+  'Other Income': 'bg-orange-400',
+  Other: 'bg-slate-400',
+}[name] ?? 'bg-slate-500');
+
+const pctWidthClass = (pct: number) => {
+  const value = Math.max(pct, 4);
+  if (value >= 90) return 'w-[90%]';
+  if (value >= 80) return 'w-[80%]';
+  if (value >= 70) return 'w-[70%]';
+  if (value >= 60) return 'w-[60%]';
+  if (value >= 50) return 'w-[50%]';
+  if (value >= 40) return 'w-[40%]';
+  if (value >= 30) return 'w-[30%]';
+  if (value >= 20) return 'w-[20%]';
+  if (value >= 10) return 'w-[10%]';
+  return 'w-[4%]';
+};
+
 export default function SpendingPieChart({ transactions }: { transactions: Transaction[] }) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const totals = getCategoryTotals(transactions);
@@ -74,7 +105,7 @@ export default function SpendingPieChart({ transactions }: { transactions: Trans
     return (
       <div className="min-w-[170px] rounded-xl border border-root-border/70 bg-root-card/90 p-3.5 shadow-xl backdrop-blur-lg animate-in fade-in zoom-in-95 duration-200">
         <div className="mb-2.5 flex items-center gap-2">
-          <div className="h-2.5 w-2.5 rounded-full shadow-sm" style={{ backgroundColor: item.color }} />
+          <div className={`h-2.5 w-2.5 rounded-full shadow-sm ${categoryBgClass(item.name)}`} />
           <span className="text-sm font-bold tracking-tight text-content">{item.name}</span>
         </div>
         <div className="flex items-center justify-between gap-4">
@@ -86,7 +117,7 @@ export default function SpendingPieChart({ transactions }: { transactions: Trans
   };
 
   return (
-    <div className="surface-card motion-rise flex h-full flex-col overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 shadow-sm">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-root-border bg-root-card p-5 shadow-sm backdrop-blur-lg animate-in fade-in slide-in-from-bottom-4">
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-brand">
@@ -128,21 +159,11 @@ export default function SpendingPieChart({ transactions }: { transactions: Trans
                   onMouseEnter={(_, index) => setActiveIndex(index)}
                 >
                   {data.map((entry, index) => (
-                    <Cell
-                      key={entry.name}
-                      fill={entry.color}
-                      style={{
-                        cursor: 'pointer',
-                        filter: activeIndex === index ? `drop-shadow(0 0 10px ${entry.color}66)` : 'none',
-                        transition: 'filter 0.25s ease',
-                      }}
-                    />
+                    <Cell key={entry.name} fill={entry.color} className="cursor-pointer transition" />
                   ))}
                 </ActivePie>
                 <Tooltip
                   cursor={false}
-                  wrapperStyle={{ zIndex: 30, outline: 'none' }}
-                  contentStyle={{ background: 'transparent', border: 'none', boxShadow: 'none', padding: 0 }}
                   content={<CustomTooltip />}
                 />
               </PieChart>
@@ -173,7 +194,7 @@ export default function SpendingPieChart({ transactions }: { transactions: Trans
               >
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full shadow-sm" style={{ backgroundColor: item.color }} />
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full shadow-sm ${categoryBgClass(item.name)}`} />
                     <span className="truncate text-sm font-bold tracking-tight text-content">{item.name}</span>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 text-sm font-black tabular-nums text-content">
@@ -183,10 +204,7 @@ export default function SpendingPieChart({ transactions }: { transactions: Trans
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-root-surface">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{ width: `${Math.max(item.pct, 4)}%`, backgroundColor: item.color }}
-                    />
+                    <div className={`h-full rounded-full transition-all duration-500 ${categoryBgClass(item.name)} ${pctWidthClass(item.pct)}`} />
                   </div>
                   <span className="w-12 text-right text-xs font-black tabular-nums text-zinc-500">{item.pct.toFixed(1)}%</span>
                 </div>

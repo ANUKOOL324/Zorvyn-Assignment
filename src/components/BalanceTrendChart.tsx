@@ -92,7 +92,7 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
           {payload.map((p: any, i: number) => (
             <div key={i} className="flex items-center justify-between text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: p.color }}></div>
+                <div className={`w-1.5 h-1.5 rounded-full ${p.name === 'Income' ? 'bg-emerald-500' : p.name === 'Expense' ? 'bg-brand' : 'bg-blue-500'}`}></div>
                 <span className="font-medium text-zinc-500 capitalize">{p.name}</span>
               </div>
               <span className="font-semibold tabular-nums text-content tracking-tight">
@@ -121,37 +121,30 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
     );
   };
 
-  const dynamicBg = useMemo(() => {
+  const chartToneClass = useMemo(() => {
     const activeKeys = Object.entries(activeMetrics).filter(([_, v]) => v).map(([k]) => k);
 
     if (activeKeys.length === 1) {
       const key = activeKeys[0];
-      if (key === 'balance') return { backgroundColor: 'rgba(59, 130, 246, 0.04)', borderColor: 'rgba(59, 130, 246, 0.15)' };
-      if (key === 'income') return { backgroundColor: 'rgba(16, 185, 129, 0.04)', borderColor: 'rgba(16, 185, 129, 0.15)' };
-      if (key === 'expenses') return { backgroundColor: 'rgba(244, 63, 94, 0.04)', borderColor: 'rgba(244, 63, 94, 0.15)' };
+      if (key === 'balance') return 'bg-blue-500/[0.04] border-blue-500/15';
+      if (key === 'income') return 'bg-emerald-500/[0.04] border-emerald-500/15';
+      if (key === 'expenses') return 'bg-brand/[0.04] border-brand/15';
     }
 
     if (activeKeys.length === 2 && activeMetrics.income && activeMetrics.expenses) {
-      return {
-        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(244, 63, 94, 0.03) 100%)',
-        borderColor: 'rgba(120, 120, 120, 0.12)'
-      };
+      return 'bg-[linear-gradient(135deg,rgba(16,185,129,0.03)_0%,rgba(244,63,94,0.03)_100%)] border-zinc-500/10';
     }
 
     if (activeKeys.length === 3) {
-      return {
-        background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.02) 0%, rgba(16, 185, 129, 0.02) 50%, rgba(244, 63, 94, 0.02) 100%)',
-        borderColor: 'rgba(120, 120, 120, 0.12)'
-      };
+      return 'bg-[linear-gradient(135deg,rgba(59,130,246,0.02)_0%,rgba(16,185,129,0.02)_50%,rgba(244,63,94,0.02)_100%)] border-zinc-500/10';
     }
 
-    return {};
+    return 'bg-root-card border-root-border';
   }, [activeMetrics]);
 
   return (
     <div
-      className="bg-root-card border border-root-border rounded-2xl p-6 shadow-sm flex flex-col h-full transition-all duration-500 ease-in-out"
-      style={dynamicBg}
+      className={`border rounded-2xl p-6 shadow-sm flex flex-col h-full transition-all duration-500 ease-in-out ${chartToneClass}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
@@ -168,9 +161,9 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
 
         <div className="flex items-center gap-2 p-1 bg-root-surface/50 rounded-xl border border-root-border/40 self-start sm:self-auto shadow-inner">
           {[
-            { id: 'balance', label: 'Balance', color: '#3b82f6', activeColor: 'bg-blue-500/10 text-blue-500 border-blue-500/20' },
-            { id: 'income', label: 'Income', color: '#10b981', activeColor: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' },
-            { id: 'expenses', label: 'Expense', color: '#f43f5e', activeColor: 'bg-brand/10 text-brand border-brand/20' },
+            { id: 'balance', label: 'Balance', dot: 'bg-blue-500 shadow-blue-500/40', activeColor: 'bg-blue-500/10 text-blue-500 border-blue-500/20' },
+            { id: 'income', label: 'Income', dot: 'bg-emerald-500 shadow-emerald-500/40', activeColor: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' },
+            { id: 'expenses', label: 'Expense', dot: 'bg-brand shadow-brand/40', activeColor: 'bg-brand/10 text-brand border-brand/20' },
           ].map((m) => (
             <button
               key={m.id}
@@ -183,12 +176,7 @@ export default function BalanceTrendChart({ transactions, timeRange, startDate, 
               `}
             >
               <div
-                className="w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.1)] transition-transform duration-300"
-                style={{
-                  backgroundColor: m.color,
-                  transform: activeMetrics[m.id as keyof typeof activeMetrics] ? 'scale(1.2)' : 'scale(1)',
-                  boxShadow: activeMetrics[m.id as keyof typeof activeMetrics] ? `0 0 10px ${m.color}66` : 'none'
-                }}
+                className={`w-2 h-2 rounded-full transition-transform duration-300 ${m.dot} ${activeMetrics[m.id as keyof typeof activeMetrics] ? 'scale-125 shadow-[0_0_10px_currentColor]' : 'shadow-[0_0_8px_rgba(0,0,0,0.1)]'}`}
               />
               {m.label}
             </button>

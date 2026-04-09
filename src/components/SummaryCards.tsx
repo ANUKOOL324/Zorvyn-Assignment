@@ -19,8 +19,7 @@ export default function SummaryCards({ transactions, label }: { transactions: Tr
         return (
           <div
             key={i}
-            className="surface-card motion-rise relative flex flex-col gap-4 rounded-2xl border border-root-border bg-root-card p-5 shadow-sm transition-all duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-xl group"
-            style={{ animationDelay: `${i * 70}ms` }}
+            className="relative flex flex-col gap-4 rounded-2xl border border-root-border bg-root-card p-5 shadow-sm backdrop-blur-lg transition-all duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-xl group animate-in fade-in slide-in-from-bottom-4"
           >
             <div className={`absolute top-0 left-0 right-0 h-1 ${card.edge} opacity-80 rounded-t-2xl`}></div>
 
