@@ -122,18 +122,18 @@ export default function TransactionTable() {
 
       <div className="flex max-w-full flex-col gap-3 overflow-hidden sm:flex-row sm:items-center sm:justify-between">
         <div className="text-sm font-semibold text-zinc-500">Filter, sort, export, or add records.</div>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-          <button className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-root-border bg-root-card px-3 text-xs font-semibold text-zinc-500 shadow-sm transition-all hover:-translate-y-px hover:border-root-border-hover hover:bg-root-input hover:text-content active:scale-95 max-sm:flex-1 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm" onClick={() => exportToCSV(filtered)}>
-            <Download size={18} />
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-3">
+          <button className="inline-flex h-8 max-w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border border-root-border bg-root-card px-2.5 text-[11px] font-semibold text-zinc-500 shadow-sm transition-all hover:-translate-y-px hover:border-root-border-hover hover:bg-root-input hover:text-content active:scale-95 sm:h-11 sm:gap-2 sm:px-5 sm:text-sm" onClick={() => exportToCSV(filtered)}>
+            <Download size={15} className="sm:h-[18px] sm:w-[18px]" />
             <span>Export CSV</span>
           </button>
 
           {isAdmin && (
             <button
-              className="flex h-9 items-center justify-center gap-1.5 rounded-xl border-none bg-brand px-3 text-xs font-bold text-white shadow-lg shadow-brand/20 outline-none transition-all hover:brightness-110 active:scale-95 max-sm:flex-1 sm:h-11 sm:gap-2 sm:px-6 sm:text-sm"
+              className="inline-flex h-8 max-w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border-none bg-brand px-2.5 text-[11px] font-bold text-white shadow-lg shadow-brand/20 outline-none transition-all hover:brightness-110 active:scale-95 sm:h-11 sm:gap-2 sm:px-6 sm:text-sm"
               onClick={() => dispatch({ type: 'OPEN_MODAL' })}
             >
-              <Plus size={16} className="stroke-[2.5] sm:h-[19px] sm:w-[19px]" />
+              <Plus size={15} className="stroke-[2.5] sm:h-[19px] sm:w-[19px]" />
               <span className="min-w-0 truncate">Add Transaction</span>
             </button>
           )}
