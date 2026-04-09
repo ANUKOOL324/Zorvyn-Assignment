@@ -214,9 +214,9 @@ export default function Insights() {
            <Calendar className="w-5 h-5 text-indigo-500" />
            <h2 className="text-sm font-bold text-indigo-500 tracking-wide">{metrics.activeRangeLabel}</h2>
          </div>
-         <div className="flex flex-wrap items-center gap-3">
+         <div className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {timeRange === 'CUSTOM' && (
-               <div className="flex flex-wrap items-center gap-2 animate-in fade-in slide-in-from-right-4 duration-300">
+               <div className="w-full min-w-0 animate-in fade-in slide-in-from-right-4 duration-300 sm:w-auto">
                   <DateModeSelector
                     mode={customMode}
                     onModeChange={setCustomMode}

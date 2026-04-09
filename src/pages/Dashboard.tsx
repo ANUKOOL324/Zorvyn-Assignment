@@ -83,9 +83,9 @@ export default function Dashboard() {
           <Calendar className="h-5 w-5 text-brand" />
           <h2 className="text-sm font-bold tracking-wide text-brand">{activeRangeLabel}</h2>
         </div>
-        <div className="flex min-w-0 flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           {timeRange === 'CUSTOM' && (
-            <div className="flex flex-wrap items-center gap-2 animate-in fade-in slide-in-from-right-4 duration-300">
+            <div className="w-full min-w-0 animate-in fade-in slide-in-from-right-4 duration-300 sm:w-auto">
               <DateModeSelector
                 mode={customMode}
                 onModeChange={setCustomMode}
